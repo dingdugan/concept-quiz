@@ -325,9 +325,27 @@ mastery 变化：
 
 ### 4.3 追加 `_log.md`
 
-在 `_wiki/_log.md` 末尾追加一行 session 记录（在 "后续操作" 章节前插入）：
+**确保 `_log.md` 存在**——不存在则创建（含 minimal frontmatter + 标题）。然后**直接 append 到文件末尾**（不依赖任何特定章节结构，比如 "后续操作"——保证对任意 vault 都能 work）。
+
+**如果文件不存在**，先用以下模板创建：
 
 ```markdown
+---
+Author: concept-quiz skill
+Source Type: Wiki (auto-generated)
+tags:
+  - Log
+---
+
+# Wiki Activity Log
+
+> Append-only log. Each /quiz session writes a section at the end.
+```
+
+**然后无论新建还是已存在**，都在文件末尾追加 session 记录：
+
+```markdown
+
 ## 2026-05-23 — /quiz session（30 min）
 
 - 题数：3，skip：0
@@ -337,6 +355,8 @@ mastery 变化：
 - 新发现弱点 pattern：声称 vs 实际可验证（多题相关）
 - judge 不稳定题：0
 ```
+
+⚠️ **绝不**修改 `_log.md` 已有内容；**绝不**在中间插入；只能 append 到文件末尾。这保证 _log.md 是 append-only 事件源。
 
 ---
 
